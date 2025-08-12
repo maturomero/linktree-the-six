@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Six | Linktree</title>
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root{
+      --accent:#1313c9;
+      --accent-600:#0f63a6;
+      --on-accent:#ffffff;
+      --card-bg: rgba(255,255,255,.22);
+      --card-border: rgba(255,255,255,.35);
+      --text:#eaf2f9;
+      --muted:#c9d6e4;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      background:url('FONDO.jpg') center/cover fixed no-repeat;
+      position:relative;
+    }
+    body::before{
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+      background:radial-gradient(1200px 600px at 20% -10%, rgba(0, 30, 255, 0.35), transparent 60%),
+                 linear-gradient(180deg, rgba(7,24,38,.55), rgba(7,24,38,.10) 35%, rgba(7,24,38,.55));
+    }
+
+    /* Fondo de video responsive */
+    #bg-video {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; /* cubre sin deformar */
+      z-index: -1; /* detrás del contenido */
+    }
+
+    /* Layout principal */
+    .page{min-height:100dvh; display:grid; place-items:center; padding:clamp(16px, 4vw, 32px)}
+
+    .card{
+      width:min(92vw, 520px);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      padding:clamp(12px, 2.5vw, 22px) clamp(14px, 3vw, 20px) clamp(16px, 3vw, 22px);
+    }
+
+    .brand{ display:flex; align-items:center; justify-content:space-between; gap:clamp(10px,2.5vw,14px); margin-bottom:clamp(6px,1.2vw,10px) }
+    .title-group h1{font-size:clamp(1.2rem, 2.5vw + 0.8rem, 2rem); margin:0; letter-spacing:.3px; color:#fff}
+    .title-group p{margin:2px 0 0; color:#e8f1f9; font-size:clamp(.9rem, 1.2vw + .7rem, 1rem)}
+    .brand img{height:clamp(60px, 12vw + 40px, 150px); width:auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,.25));}
+
+    .links{display:flex; flex-direction:column; gap:clamp(10px, 2vw, 14px); margin-top:clamp(8px,1.5vw,10px)}
+
+    .link{ display:flex; align-items:center; gap:clamp(10px,2vw,14px); text-decoration:none; color:#fff;
+      padding:clamp(12px, 2.5vw, 16px) clamp(12px, 2.8vw, 16px); border-radius:16px; border:1px solid rgba(255,255,255,.35);
+      background:linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,.18));
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease; min-height:56px }
+    .link:hover{ transform: translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.22); background:linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.22)); }
+
+    .icon{ flex:0 0 auto; height:clamp(40px, 6vw + 28px, 48px); width:clamp(40px, 6vw + 28px, 48px); border-radius:12px;
+      display:grid; place-items:center; font-size:clamp(18px, 2.2vw + 12px, 22px); font-weight:700; color:var(--on-accent);
+      background:linear-gradient(135deg, var(--accent), var(--accent-600));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+    }
+    .txt{display:flex; flex-direction:column}
+    .ttl{font-weight:700; letter-spacing:.2px; font-size:clamp(1rem, 1.4vw + .8rem, 1.05rem)}
+    .sub{opacity:.95; font-size:clamp(.9rem, 1.2vw + .7rem, .98rem)}
+
+    footer{margin-top:clamp(14px, 2vw, 18px); text-align:center; color:#d7e6f6; font-size:clamp(.8rem, 1.1vw + .65rem, .9rem)}
+    .small{opacity:.9}
+
+    .link:focus{outline:3px solid #fff; outline-offset:3px}
+
+    /* Ajustes para pantallas pequeñas */
+    @media (max-width: 420px){
+      .card{border-radius:20px}
+      .brand{gap:10px}
+      .brand img{height:82px}
+    }
+
+    /* Modo oscuro del SO */
+    @media (prefers-color-scheme: dark){ :root{ --text:#eaf2f9; --muted:#bcd2e6 } }
+
+    /* Respeto a usuarios con reducción de movimiento */
+    @media (prefers-reduced-motion: reduce){
+      #bg-video{ display:none }
+      .link{ transition:none }
+    }
+
+    /* Safe areas (iOS notch) */
+    @supports (padding: max(0px)){
+      .page{ padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)) }
+    }
+  </style>
+</head>
+<body>
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="/5813759-uhd_3840_2160_25fps.mp4" type="video/mp4">
+    Tu navegador no soporta video HTML5.
+  </video>
+
+  <div class="page">
+    <main class="card" role="main">
+      <header class="brand">
+        <div class="title-group">
+          <h1>The Six</h1>
+          <p class="small">Consultorios Médicos</p>
+        </div>
+        <img src="/logo-removebg.png" alt="The Six Consultorios Médicos" loading="eager" decoding="sync" onerror="this.remove()" />
+      </header>
+
+      <section class="links" aria-label="Especialidades">
+        <a class="link" href="https://wa.me/5491159822880?text=Gracias%20por%20comunicarte%20con%20consultorios%20m%C3%A9dicos%20The%20Six!%0AEnvie%20su%20consulta,%20le%20responderemos%20a%20la%20brevedad." target="_blank" rel="noopener" aria-label="WhatsApp Kinesiología">
+          <div class="icon">K</div>
+          <div class="txt">
+            <span class="ttl">Kinesiología</span>
+            <span class="sub">Consultas sin cargo.</span>
+          </div>
+        </a>
+
+        <a class="link" href="https://wa.me/541136373969?text=Gracias%20por%20comunicarte%20con%20consultorios%20m%C3%A9dicos%20The%20Six!%0AEnvie%20su%20consulta,%20le%20responderemos%20a%20la%20brevedad." target="_blank" rel="noopener" aria-label="WhatsApp Odontología">
+          <div class="icon">O</div>
+          <div class="txt">
+            <span class="ttl">Odontología</span>
+            <span class="sub">Pedi tu turno.</span>
+          </div>
+        </a>
+
+        <a class="link" href="https://wa.me/541136197463?text=Gracias%20por%20comunicarte%20con%20consultorios%20m%C3%A9dicos%20The%20Six!%0AEnvie%20su%20consulta,%20le%20responderemos%20a%20la%20brevedad." target="_blank" rel="noopener" aria-label="WhatsApp Pediatría">
+          <div class="icon">P</div>
+          <div class="txt">
+            <span class="ttl">Pediatría</span>
+            <span class="sub">Consultas Pediátricas.</span>
+          </div>
+        </a>
+      </section>
+
+      <footer>
+        <div class="small">© The Six Consultorios Médicos</div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
